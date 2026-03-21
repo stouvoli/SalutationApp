@@ -14,7 +14,6 @@ public class SalutationApp extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        // 1. Création des composants UI
         Label instructionLabel = new Label("Entrez votre nom :");
         TextField nameField = new TextField();
         nameField.setPromptText("Ex: Jean Dupont");
@@ -22,7 +21,9 @@ public class SalutationApp extends Application {
         Button greetButton = new Button("Saluer");
         Label messageLabel = new Label();
 
-        // 2. Gestionnaire d'événement pour le bouton
+        // MODIFICATION ICI : Ajout d'un ID pour cibler ce label dans les tests
+        messageLabel.setId("messageLabel");
+
         greetButton.setOnAction(event -> {
             String name = nameField.getText().trim();
 
@@ -35,13 +36,11 @@ public class SalutationApp extends Application {
             }
         });
 
-        // 3. Mise en page (Layout)
-        VBox root = new VBox(10); // Espacement de 10px entre les éléments
+        VBox root = new VBox(10);
         root.setPadding(new Insets(20));
         root.setAlignment(Pos.CENTER);
         root.getChildren().addAll(instructionLabel, nameField, greetButton, messageLabel);
 
-        // 4. Configuration de la Scène et du Stage
         Scene scene = new Scene(root, 300, 200);
         primaryStage.setTitle("Application de Salutation");
         primaryStage.setScene(scene);
